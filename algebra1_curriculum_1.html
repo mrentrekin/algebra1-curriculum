@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algebra 1 Curriculum — West Morris Regional</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --crimson: #c0392b;
+    --gold: #e2a829;
+    --cream: #fdf6ec;
+    --warm-white: #fffaf4;
+    --muted: #8a7f74;
+    --border: #e8dfd0;
+    --card-bg: #ffffff;
+    --shadow: 0 2px 20px rgba(15,31,61,0.08);
+    --shadow-hover: 0 8px 40px rgba(15,31,61,0.16);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    color: white;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.3);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .school-badge {
+    width: 44px; height: 44px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .header-titles h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  .header-titles p {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── UNIT NAV BAR ── */
+  .unit-nav {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0;
+    padding: 0 1rem;
+    background: var(--navy);
+  }
+
+  .unit-nav::-webkit-scrollbar { display: none; }
+
+  .unit-tab {
+    padding: 0.75rem 1.1rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+    letter-spacing: 0.02em;
+    user-select: none;
+  }
+
+  .unit-tab:hover { color: rgba(255,255,255,0.9); }
+
+  .unit-tab.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* ── OVERVIEW PANEL ── */
+  .overview-bar {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    box-shadow: var(--shadow);
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .unit-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--crimson);
+    opacity: 0.18;
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  .overview-content h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+
+  .time-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .overview-content p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ── SECTION PANELS ── */
+  .section-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.45s ease 0.05s both;
+  }
+
+  @media (max-width: 700px) {
+    .section-grid { grid-template-columns: 1fr; }
+    .overview-bar { flex-direction: column; gap: 0.5rem; }
+    .unit-number { font-size: 2rem; }
+  }
+
+  .panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s ease;
+  }
+
+  .panel:hover { box-shadow: var(--shadow-hover); }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid transparent;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .panel-header:hover { background: var(--cream); }
+
+  .panel-header.open {
+    background: var(--navy);
+    border-bottom-color: rgba(255,255,255,0.08);
+  }
+
+  .panel-header.open .panel-title,
+  .panel-header.open .panel-icon { color: white; }
+
+  .panel-header.open .panel-chevron { color: var(--gold); transform: rotate(180deg); }
+
+  .panel-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .panel-header.open .panel-label { color: rgba(255,255,255,0.45); }
+
+  .panel-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .panel-icon { font-size: 1rem; }
+
+  .panel-chevron {
+    color: var(--muted);
+    font-size: 0.85rem;
+    transition: transform 0.25s ease, color 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .panel-body {
+    display: none;
+    padding: 1.1rem 1.25rem;
+    animation: dropIn 0.25s ease both;
+  }
+
+  .panel-body.open { display: block; }
+
+  /* ── LESSONS DROPDOWN ── */
+  .lessons-full {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 1rem;
+    animation: fadeUp 0.5s ease 0.1s both;
+  }
+
+  .lessons-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s ease;
+  }
+
+  .lessons-header:hover { background: var(--cream); }
+
+  .lessons-header.open {
+    background: var(--navy);
+  }
+
+  .lessons-header.open .panel-title,
+  .lessons-header.open .panel-label { color: white; }
+  .lessons-header.open .panel-label { color: rgba(255,255,255,0.45); }
+  .lessons-header.open .panel-chevron { color: var(--gold); transform: rotate(180deg); }
+
+  .lessons-body { display: none; padding: 0.5rem 0; }
+  .lessons-body.open { display: block; animation: dropIn 0.25s ease both; }
+
+  .lesson-section-title {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.75rem 1.25rem 0.3rem;
+    border-top: 1px solid var(--border);
+    margin-top: 0.25rem;
+  }
+
+  .lesson-section-title:first-child { border-top: none; margin-top: 0; }
+
+  .lesson-item {
+    padding: 0.7rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s ease;
+    position: relative;
+  }
+
+  .lesson-item:last-child { border-bottom: none; }
+  .lesson-item:hover { background: var(--cream); }
+  .lesson-item.active { background: #fff8ee; border-left: 3px solid var(--gold); }
+
+  .lesson-num {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.2rem;
+  }
+
+  .lesson-item.active .lesson-num { color: var(--gold); }
+
+  .lesson-title-text {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--navy);
+    line-height: 1.4;
+  }
+
+  /* ── LESSON DETAIL ── */
+  .lesson-detail {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 1rem;
+    display: none;
+    animation: fadeUp 0.3s ease both;
+  }
+
+  .lesson-detail.visible { display: block; }
+
+  .lesson-detail-header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3260 100%);
+    padding: 1.25rem 1.5rem;
+    color: white;
+  }
+
+  .lesson-detail-header .lesson-num { color: var(--gold); margin-bottom: 0.3rem; }
+  .lesson-detail-header h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+  }
+
+  .objectives-list {
+    padding: 1.25rem 1.5rem;
+    list-style: none;
+  }
+
+  .objectives-list li {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: #2a3a55;
+    font-weight: 400;
+  }
+
+  .objectives-list li:last-child { border-bottom: none; }
+
+  .obj-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 0.5rem;
+  }
+
+  /* ── STANDARDS ── */
+  .standards-list { list-style: none; }
+
+  .standard-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.83rem;
+    line-height: 1.5;
+    color: #2a3a55;
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+
+  .standard-item:last-child { border-bottom: none; }
+
+  .std-code {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--crimson);
+    background: #fff0ee;
+    border: 1px solid #f5ceca;
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  /* ── BIG IDEAS / QUESTIONS ── */
+  .idea-list { list-style: none; }
+
+  .idea-item {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: #2a3a55;
+    align-items: flex-start;
+  }
+
+  .idea-item:last-child { border-bottom: none; }
+
+  .idea-num {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: white;
+    background: var(--navy);
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  /* ── ACTIVITIES ── */
+  .activity-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.78rem;
+    color: var(--navy);
+    font-weight: 500;
+    margin: 0.2rem;
+  }
+
+  .activities-wrap { padding: 0.25rem 0; }
+
+  /* ── ASSESSMENTS ── */
+  .assess-col { margin-bottom: 0.75rem; }
+  .assess-col h4 {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .assess-tag {
+    display: inline-flex;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    color: #3730a3;
+    border-radius: 5px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.76rem;
+    font-weight: 500;
+    margin: 0.15rem;
+  }
+  .assess-tag.formative {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    color: #166534;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes dropIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── EMPTY STATE ── */
+  .select-prompt {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .select-prompt span { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="school-badge">W</div>
+    <div class="header-titles">
+      <h1>Algebra 1 Curriculum</h1>
+      <p>West Morris Regional High School District · Approved September 2024</p>
+    </div>
+  </div>
+  <nav class="unit-nav" id="unitNav"></nav>
+</header>
+
+<main id="main"></main>
+
+<script>
+const data = {
+  units: [
+    {
+      id: 1,
+      title: "Linear Equations, Inequalities, and Systems",
+      days: 29,
+      description: "Students develop tools for representing and solving linear constraints through equations, inequalities, and systems, connecting algebraic and graphical approaches.",
+      bigIdeas: [
+        "Equations and inequalities are tools to represent limitations or rules (constraints) in a situation.",
+        "The solutions to an equation or inequality tell us which values for the variables satisfy those constraints.",
+        "Solving an equation or inequality involves finding the values that make the statement true.",
+        "Manipulating and rewriting equations and inequalities can be necessary steps to solve them and isolate the variable of interest."
+      ],
+      essentialQuestions: [
+        "What information does an equation or inequality provide about the relationship between variables?",
+        "How can we interpret the solutions to an equation or inequality in the real world?",
+        "What does it mean to 'solve' an equation or inequality?",
+        "Why might we need to rewrite or manipulate equations and inequalities during the solving process?",
+        "How can we connect mathematical concepts of equations and inequalities to real-world problems?"
+      ],
+      lessonSections: [
+        {
+          label: "A: Writing and Modeling with Equations",
+          lessons: [
+            { num: 1, title: "Constraints and Variables", objectives: ["Comprehend the term 'constraint' to mean a limitation on possible values.", "Use variables and the symbols =, <, and > to represent simple constraints.", "Write expressions with numbers and letters to represent quantities in a situation."] },
+            { num: 2, title: "Identifying Variables and Constants", objectives: ["Given a description or equation, identify quantities that vary and those that don't.", "Understand that letters can represent both varying quantities and constants.", "Write equations with numbers and variables to describe relationships."] },
+            { num: 3, title: "Patterns and Equations", objectives: ["Identify and describe patterns in tables of values and calculations.", "Use observed patterns to generalize relationships and write equations."] },
+            { num: 4, title: "Interpreting Solutions", objectives: ["Explain the meaning of solutions to equations in one and two variables.", "Find solutions by reasoning about relationships in context.", "Interpret solutions to equations in one and two variables."] },
+            { num: 5, title: "Graphing Linear Equations", objectives: ["Understand that the graph of a linear equation represents all solution pairs.", "Interpret points on a graph of a linear equation in context.", "Use graphing technology to graph linear equations and identify solutions."] }
+          ]
+        },
+        {
+          label: "B: Manipulating Equations and Understanding Their Structure",
+          lessons: [
+            { num: 6, title: "Equivalent Equations", objectives: ["Understand that 'equivalent equations' have exactly the same solutions.", "Determine and explain whether two equations are equivalent.", "Identify operations that create equivalent equations."] },
+            { num: 7, title: "Operations on Equations", objectives: ["Explain why certain operations on equations create equivalent equations while others don't.", "Understand that dividing by a variable can reduce solution sets.", "Understand equations with no solutions."] },
+            { num: 8, title: "Solving for a Variable", objectives: ["Understand that 'solving for a variable' means rearranging to isolate that variable.", "Rearrange multi-variable equations to highlight a particular quantity."] },
+            { num: 9, title: "Multi-Variable Equations", objectives: ["Practice writing equations in two or more variables.", "Solve for a variable by performing acceptable operations."] },
+            { num: 10, title: "Standard Form and Graphs", objectives: ["Analyze how numbers in ax + by = c are reflected on its graph.", "Graph linear equations of the form ax + by = c.", "Understand that different forms reveal different insights."] },
+            { num: 11, title: "Slope-Intercept Form", objectives: ["Determine slope and vertical intercept using structure or rearranging.", "Given ax + by = c, write an equivalent y = mx + b form."] },
+            { num: 12, title: "Solving Systems by Graphing", objectives: ["Solve systems by graphing, explaining the solution method.", "Understand that the system's solution is the intersection point of the graphs.", "Understand that two or more equations representing the same quantities form a system."] },
+            { num: 13, title: "Solving Systems by Substitution", objectives: ["Recognize when substitution is efficient for solving a system.", "Recognize multiple ways to perform substitution.", "Solve systems by substituting a variable with a number or expression."] },
+            { num: 14, title: "Elimination — Adding/Subtracting", objectives: ["Recognize that adding or subtracting equations creates a new equation sharing the solution.", "Solve systems by strategically adding or subtracting equations.", "Use graphing technology to graph sums and differences of equations."] },
+            { num: 15, title: "Elimination — Why It Works", objectives: ["Explain why adding or subtracting two equations that share a solution creates a new equation with the same solution.", "Practice solving systems by adding or subtracting equations."] },
+            { num: 16, title: "Elimination — Multiplying First", objectives: ["Recognize that multiplying an equation by a factor creates an equivalent equation.", "Solve systems by multiplying equations by a factor then adding or subtracting."] },
+            { num: 17, title: "Number of Solutions in a System", objectives: ["Determine whether a system will have 0, 1, or infinitely many solutions.", "Recognize that a system can have 0, 1, or infinitely many solutions.", "Use structure of equations to reason about properties of their graphs."] }
+          ]
+        },
+        {
+          label: "C–F: Inequalities in One and Two Variables",
+          lessons: [
+            { num: 18, title: "Writing Inequalities", objectives: ["Interpret and write inequalities that represent constraints in a situation."] },
+            { num: 19, title: "Solving One-Variable Inequalities", objectives: ["Find the solution to a one-variable inequality by reasoning and testing values.", "Graph the solution as a ray on a number line.", "Understand that the solution is a range of values."] },
+            { num: 20, title: "Solving One-Variable Inequalities — More Practice", objectives: ["Analyze structure in inequalities to determine solution direction.", "Write and solve inequalities to represent constraints and solve problems."] },
+            { num: 21, title: "Two-Variable Inequalities — Solution Regions", objectives: ["Given the graph of a related equation, determine the solution region by testing points.", "Understand that solutions are represented graphically as a half-plane."] },
+            { num: 22, title: "Graphing Two-Variable Inequalities", objectives: ["Find the solution to a two-variable inequality by graphing.", "Interpret points on graphs and in solution regions in context.", "Write two-variable inequalities to represent constraints."] },
+            { num: 23, title: "Two-Variable Inequalities — Applications", objectives: ["Identify an inequality, graph, ordered pair, and description representing constraints.", "Write two-variable inequalities and use technology to graph solution sets."] },
+            { num: 24, title: "Systems of Inequalities", objectives: ["Given two constraints, identify values satisfying each and those satisfying both.", "Understand that the solution set of a system of inequalities is the overlapping region.", "Write and graph systems of inequalities and interpret solutions."] },
+            { num: 25, title: "Systems of Inequalities — Practice", objectives: ["Analyze information about situations with multiple constraints.", "Explain how to determine if a pair of values is a solution to a system.", "Practice writing systems of inequalities and finding solution sets."] },
+            { num: 26, title: "Modeling with Inequalities", objectives: ["Define constraints and create a mathematical model to represent them.", "Interpret a model presented as inequalities and graphs."] }
+          ]
+        }
+      ],
+      standards: [
+        { code: "A-CED.A.2", text: "Create equations in two or more variables to represent relationships; graph on coordinate axes." },
+        { code: "A-CED.A.3", text: "Represent constraints by equations or inequalities and systems; interpret solutions as viable or nonviable." },
+        { code: "A-CED.A.4", text: "Rearrange formulas to highlight a quantity of interest." },
+        { code: "A-REI.A.1", text: "Explain each step in solving a simple equation; construct a viable argument." },
+        { code: "A-REI.B.3", text: "Solve linear equations and inequalities in one variable, including those with letter coefficients." },
+        { code: "A-REI.C.5", text: "Prove that replacing one equation by its sum with a multiple of the other yields a system with the same solutions." },
+        { code: "A-REI.C.6", text: "Solve systems of linear equations exactly and approximately." },
+        { code: "A-REI.D.10", text: "Understand that the graph of an equation is the set of all its solutions." },
+        { code: "A-REI.D.12", text: "Graph solutions to linear inequalities and systems of linear inequalities." }
+      ],
+      activities: ["Modeling Mania", "Constraint Card Sort", "Equation/Inequality Card Race", "Escape Room Challenge", "Partner Problem Solving", "'Fix It' Stations", "Graphing Scavenger Hunt", "Real-World System Modeling", "Digital Exploration", "Climate Change Constraints", "Personal Finance Exploration"]
+    },
+    {
+      id: 2,
+      title: "Functions",
+      days: 21,
+      description: "Students explore the definition of a function, develop proficiency with function notation, interpret graphs including domain and range, and distinguish between linear, piecewise, and absolute value functions.",
+      bigIdeas: [
+        "A relationship between two quantities is a function if each input maps to exactly one output.",
+        "Function notation is an efficient way to name a function and specify its input and output.",
+        "Key features of graphs — intercepts, maxima, minima, increasing/decreasing intervals — reveal information about the situation.",
+        "Domain and range describe the set of all possible inputs and outputs of a function.",
+        "Different function types (linear, piecewise, absolute value) have distinct characteristics."
+      ],
+      essentialQuestions: [
+        "How do functions help make sense of quantities in different situations?",
+        "What are function notation, domain and range, and average rates of change?",
+        "What are the key features of graphs, and how do mathematical terms describe them?",
+        "How can information about a function be gathered from its graph and connected to the situation it represents?",
+        "What are the different categories of functions — linear, piecewise, absolute value?"
+      ],
+      lessonSections: [
+        {
+          label: "A: Functions and Their Representations",
+          lessons: [
+            { num: 1, title: "What Is a Function?", objectives: ["Interpret descriptions and graphs of functions.", "Understand that a relationship is a function if there is exactly one output per input.", "Use words and graphs to represent functions; identify independent and dependent variables."] },
+            { num: 2, title: "Function Notation", objectives: ["Interpret statements using function notation and explain their meaning.", "Understand that function notation efficiently names a function and specifies input/output.", "Use function notation to express functions with specific inputs and outputs."] },
+            { num: 3, title: "Functions and Graphs", objectives: ["Describe connections between function notation statements and a graph.", "Practice interpreting function notation in context.", "Sketch a graph given statements in function notation."] },
+            { num: 4, title: "Creating Representations", objectives: ["Create tables and graphs to represent a function given function notation.", "Interpret rules of functions expressed in function notation.", "Use function notation to write equations representing function rules."] },
+            { num: 5, title: "Evaluating Functions", objectives: ["Evaluate functions and solve equations given in function notation by graphing or reasoning algebraically.", "Understand a linear function as one whose output changes at a constant rate.", "Use technology to graph and evaluate functions."] }
+          ]
+        },
+        {
+          label: "B: Analyzing and Creating Graphs",
+          lessons: [
+            { num: 6, title: "Key Features of Graphs", objectives: ["Analyze connections between function notation and graph features.", "Interpret intercepts, maximums, minimums, and increasing/decreasing intervals.", "Use terms: horizontal intercept, vertical intercept, x-intercept, y-intercept, maximum, minimum."] },
+            { num: 7, title: "Average Rate of Change", objectives: ["Given a graph, estimate or calculate the average rate of change over an interval.", "Recognize that the slope joining two graph points is the average rate of change.", "Understand average rate of change describes how fast the output changes relative to the input."] },
+            { num: 8, title: "Sketching Graphs", objectives: ["Given a verbal or visual representation of a situation, sketch a graph showing key features.", "Interpret the average rate of change in a situation.", "Practice interpreting key graph features and explaining their meaning in context."] },
+            { num: 9, title: "Comparing Functions", objectives: ["Compare key features of graphs and interpret them in context.", "Interpret equations of the form f(x)=g(x) in context.", "Interpret statements about two or more functions written in function notation."] }
+          ]
+        },
+        {
+          label: "C–E: Domain, Range, and Special Functions",
+          lessons: [
+            { num: 10, title: "Domain and Range", objectives: ["Given a function representing a situation, determine reasonable domain and range.", "Understand that domain = all possible inputs; range = all possible outputs."] },
+            { num: 11, title: "Domain and Range — Practice", objectives: ["Further practice determining domain and range for situations.", "Practice interpreting key features of graphs in terms of the quantities represented."] },
+            { num: 12, title: "Piecewise Functions", objectives: ["Interpret a graph or rules of a piecewise function in terms of a situation.", "Sketch a graph representing piecewise function rules, with attention to endpoints.", "Understand a piecewise function as one defined by different rules on different intervals."] },
+            { num: 13, title: "Absolute Errors and Scatter Plots", objectives: ["Analyze and describe features of a scatter plot relating guesses and absolute errors.", "Generalize the relationship between guesses and absolute errors.", "Calculate absolute errors and create a scatter plot."] },
+            { num: 14, title: "Absolute Value Functions", objectives: ["Analyze effects of adding a constant term to an absolute value function.", "Define absolute value in terms of distance from 0.", "Interpret absolute value functions and create tables and graphs."] },
+            { num: 15, title: "Putting It All Together", objectives: ["Use functions to model real-life situations and make predictions."] }
+          ]
+        }
+      ],
+      standards: [
+        { code: "F.IF.A.1", text: "Understand that a function assigns to each domain element exactly one range element." },
+        { code: "F.IF.A.2", text: "Use function notation; evaluate functions; interpret statements in context." },
+        { code: "F.IF.B.4", text: "Interpret key features of graphs and tables in terms of quantities; sketch graphs from verbal descriptions." },
+        { code: "F.IF.B.5", text: "Relate the domain of a function to its graph and quantitative relationship." },
+        { code: "F.IF.B.6", text: "Calculate and interpret the average rate of change over a specified interval." },
+        { code: "F.IF.C.7", text: "Graph functions expressed symbolically and show key features." },
+        { code: "F.IF.C.7.b", text: "Graph square root, cube root, piecewise-defined, step, and absolute value functions." },
+        { code: "F.BF.A.1", text: "Write a function that describes a relationship between two quantities." }
+      ],
+      activities: ["Real-World Function Applications", "Function Scavenger Hunt", "Graph Matching", "Graph Interpretation Stations", "Function Sorting Activity", "Function Puzzle", "Historical Data Analysis", "Sound & Music Exploration", "Climate Data Analysis", "Domain Exploration (Climate)"]
+    },
+    {
+      id: 3,
+      title: "Introduction to Quadratic Functions",
+      days: 19,
+      description: "Students encounter quadratic relationships through tables, graphs, and equations, and learn to work with factored, standard, and vertex forms of quadratic expressions.",
+      bigIdeas: [
+        "Quadratic relationships involve a squared term and display a characteristic increase-then-decrease pattern.",
+        "The same quadratic function can be expressed in multiple equivalent forms.",
+        "Special features — vertex, zeros, intercepts — of quadratic graphs reveal key information.",
+        "Factored, standard, and vertex forms each reveal different properties of a quadratic function."
+      ],
+      essentialQuestions: [
+        "What are the key characteristics of quadratic relationships in tables, graphs, and equations?",
+        "What special features are unique to quadratic functions?",
+        "How can equivalent quadratic expressions reveal important behaviors of the function?",
+        "What are the factored, standard, and vertex forms, and how are they used to solve problems?"
+      ],
+      lessonSections: [
+        {
+          label: "A–B: Quadratic Relationships and Functions",
+          lessons: [
+            { num: 1, title: "A Different Kind of Change", objectives: ["Describe a relationship that increases then decreases on a graph.", "Create drawings, tables, and graphs representing a quadratic relationship."] },
+            { num: 2, title: "Quadratic Pattern of Change", objectives: ["Comprehend that a quadratic relationship can be expressed with a squared term.", "Describe the pattern of change associated with a quadratic relationship."] },
+            { num: 3, title: "Quadratic Functions", objectives: ["Comprehend that the same quadratic function can be expressed in different ways symbolically.", "Interpret quadratic relationships in growing patterns as functions.", "Write expressions that define quadratic functions."] },
+            { num: 5, title: "Free-Fall and Quadratics", objectives: ["Explain the meaning of each term in a quadratic expression representing height of a falling object.", "Use tables, graphs, and equations to represent such scenarios.", "Write quadratic functions for objects falling due to gravity."] },
+            { num: 6, title: "Graphing Quadratics in Context", objectives: ["Create graphs of quadratic functions representing real-life scenarios.", "Identify and interpret the vertex and zeros in tables and graphs.", "Write and interpret quadratic functions for physical phenomena."] },
+            { num: 7, title: "Choosing Domain; Interpreting Features", objectives: ["Choose an appropriate domain for a quadratic function representing a context.", "Interpret the vertex and zeros in context.", "Write and graph equations to model quadratic situations."] }
+          ]
+        },
+        {
+          label: "C: Working with Quadratic Expressions",
+          lessons: [
+            { num: 8, title: "Multiplying Binomials — Sums", objectives: ["Use area diagrams to reason about products of two sums.", "Use the distributive property to write equivalent quadratic expressions."] },
+            { num: 9, title: "Standard and Factored Form", objectives: ["Understand the terms 'standard form' and 'factored form'.", "Use rectangular diagrams to reason about products of differences and sum-difference pairs.", "Use the distributive property to convert from factored to standard form."] },
+            { num: 10, title: "Factored Form and Intercepts", objectives: ["Coordinate a quadratic expression in factored form with the intercepts of its graph.", "Interpret the meaning of x-intercepts and y-intercepts in context."] }
+          ]
+        },
+        {
+          label: "D: Features of Graphs",
+          lessons: [
+            { num: 11, title: "Graphing from Factored Form", objectives: ["Create graphs of quadratic functions in factored form.", "Explain how to determine the vertex and x-intercepts from factored form."] },
+            { num: 12, title: "Parameters a and c in Standard Form", objectives: ["Understand how a and c in y = ax² + bx + c are visible on the graph.", "Coordinate different representations of quadratic functions.", "Use technology to explore how parameters affect the graph."] },
+            { num: 13, title: "The Role of b", objectives: ["Describe how b in y = ax² + bx + c affects the graph.", "Write quadratic expressions in standard and factored forms matching given graphs."] },
+            { num: 14, title: "Interpreting Graphs and Equations", objectives: ["Interpret the graph and equation representing a function in terms of context."] },
+            { num: 15, title: "Vertex Form", objectives: ["Comprehend quadratic expressions in vertex form as a constant plus a coefficient times a squared term.", "Coordinate parameters of vertex form with the corresponding graph."] },
+            { num: 16, title: "Graphing from Vertex Form", objectives: ["Create a graph of a quadratic function in vertex form showing maximum/minimum and y-intercept.", "Use vertex form to identify the maximum or minimum of a quadratic function."] },
+            { num: 17, title: "Transformations of Quadratics", objectives: ["Create a quadratic function by changing the vertex of an existing function.", "Describe informally the effect on the graph of simple algebraic transformations."] }
+          ]
+        }
+      ],
+      standards: [
+        { code: "F.BF.A.1", text: "Write a function that describes a relationship between two quantities." },
+        { code: "A-SSE.A.1", text: "Interpret expressions that represent a quantity in terms of its context." },
+        { code: "A-SSE.B.3", text: "Choose and produce an equivalent form of an expression to reveal properties." },
+        { code: "F-IF.C.7.a", text: "Graph linear and quadratic functions showing intercepts, maxima, and minima." },
+        { code: "F-IF.B.4", text: "Interpret key features of graphs and tables; sketch graphs from verbal descriptions." },
+        { code: "F-IF.C.8", text: "Write a function in different but equivalent forms to reveal and explain properties." },
+        { code: "F-IF.C.9", text: "Compare properties of two functions each represented in a different way." }
+      ],
+      activities: ["Quadratic Exploration with Technology", "Graphing Quadratic Patterns", "Key Features Matching", "Quadratic Function Stations", "Roller Coaster Design", "Projectile Motion Examples", "Mystery Function Gallery Walk", "Building with Squares", "Function Charades", "Rising Sea Levels (Climate)"]
+    },
+    {
+      id: 4,
+      title: "Quadratic Equations",
+      days: 27,
+      description: "Students solve quadratic equations using multiple methods — factoring, completing the square, and the quadratic formula — and connect solutions to the features of quadratic functions.",
+      bigIdeas: [
+        "Quadratic equations allow us to find input values that produce desired outputs for a quadratic relationship.",
+        "Multiple methods exist for solving quadratic equations; each has advantages depending on the equation.",
+        "The number of solutions (0, 1, or 2) provides information about the behavior of the corresponding function.",
+        "Vertex form helps us understand and solve problems related to maximum or minimum values."
+      ],
+      essentialQuestions: [
+        "How can we use quadratic equations to solve problems? What do the solutions tell us?",
+        "What are the different methods for solving quadratic equations, and when is each appropriate?",
+        "Why can a quadratic equation have 0, 1, or 2 solutions?",
+        "Can solutions be irrational numbers? How do we identify and represent them?",
+        "How does the vertex of a parabola relate to the maximum or minimum value?"
+      ],
+      lessonSections: [
+        {
+          label: "Finding Unknown Inputs",
+          lessons: [
+            { num: 1, title: "Quadratic Equations and Context", objectives: ["Explain the meaning of solutions to a quadratic equation in terms of a situation.", "Write a quadratic equation that represents geometric constraints."] },
+            { num: 2, title: "Limitations and Factored Form", objectives: ["Recognize the limitations of certain strategies for solving a quadratic equation.", "Understand that factored form can help find zeros.", "Write quadratic equations and reason about their solutions."] }
+          ]
+        },
+        {
+          label: "Solving Quadratic Equations",
+          lessons: [
+            { num: 3, title: "Simple Quadratic Equations", objectives: ["Find solutions to simple quadratic equations and justify the reasoning.", "Understand that a quadratic equation may have two solutions."] },
+            { num: 4, title: "Zero Product Property", objectives: ["Given an equation where one side is a product and the other is zero, find solutions.", "Understand the zero product property."] },
+            { num: 5, title: "Solutions and x-Intercepts", objectives: ["Coordinate graphs with no x-intercepts with quadratic functions having no real zeros.", "Describe the relationship between solutions and x-intercepts.", "Explain why dividing both sides by a variable is unreliable."] },
+            { num: 6, title: "Distributive Property and Factoring", objectives: ["Apply the distributive property to multiply sums or differences using rectangular diagrams.", "Generalize the relationship between standard and factored forms.", "Transform expressions from one form to the other."] },
+            { num: 7, title: "Sum and Difference Products", objectives: ["Apply the distributive property to multiply a sum and a difference.", "Given x² + bx + c, write an equivalent factored form.", "Understand how (x+m)(x-m) relates to the product's structure."] },
+            { num: 8, title: "No Linear Term", objectives: ["Understand that multiplying a sum and difference (x+m)(x-m) results in no linear term.", "Given quadratics with no linear term, write in factored form."] },
+            { num: 9, title: "Solving Using Factored Form", objectives: ["Recognize that the number of solutions is revealed when the equation is written as expression = 0.", "Use factored form and the zero product property to solve."] },
+            { num: 10, title: "Factoring with Leading Coefficient ≠ 1", objectives: ["Given ax² + bx + c where a ≠ 1, write in factored form.", "Write a quadratic equation, consider methods, and describe limitations of each."] }
+          ]
+        },
+        {
+          label: "Completing the Square",
+          lessons: [
+            { num: 11, title: "Perfect Squares", objectives: ["Solve equations containing a perfect-square expression by finding square roots.", "Understand that (x+n)² = x² + 2nx + n².", "Use structure to identify perfect squares."] },
+            { num: 12, title: "Completing the Square — Basics", objectives: ["Understand 'completing the square' as finding c to make x² + bx + c a perfect square.", "Describe the process of completing the square.", "Solve x² + bx + c = 0 by completing the square."] },
+            { num: 13, title: "Generalizing Completing the Square", objectives: ["Express any quadratic as (x+p)² = q and solve.", "Generalize completing the square for any quadratic with squared term coefficient 1."] },
+            { num: 14, title: "Leading Coefficient ≠ 1", objectives: ["Generalize completing the square for (kx+m)² = q.", "Solve quadratics with leading coefficient other than 1 by completing the square."] },
+            { num: 15, title: "Comparing Solution Methods", objectives: ["Coordinate and compare solutions from completing the square and graphing.", "Understand the plus-minus symbol and square root notation.", "Use radical and plus-minus symbols to express solutions."] }
+          ]
+        },
+        {
+          label: "The Quadratic Formula",
+          lessons: [
+            { num: 16, title: "Using the Quadratic Formula", objectives: ["Recognize that the quadratic formula gives the same solutions as other methods.", "Use the quadratic formula to solve ax² + bx + c = 0."] },
+            { num: 17, title: "Quadratic Formula — Practice", objectives: ["Interpret solutions to quadratic equations in context.", "Practice using the quadratic formula, rearranging equations as needed."] },
+            { num: 18, title: "Analyzing Solutions", objectives: ["Analyze and critique solutions found using the quadratic formula.", "Determine whether a given value is a solution."] },
+            { num: 19, title: "Deriving the Quadratic Formula", objectives: ["Explain the steps used to derive the quadratic formula.", "Explain how completing the square leads to the quadratic formula.", "Understand the quadratic formula as a generalization of completing the square."] },
+            { num: "20–21", title: "Rational and Irrational Numbers", objectives: ["Explain why the product of a non-zero rational and irrational is irrational.", "Explain why the sum of a rational and irrational is irrational.", "Explain why the sum or product of two rationals is rational."] }
+          ]
+        },
+        {
+          label: "Vertex Form Revisited",
+          lessons: [
+            { num: 22, title: "Standard to Vertex Form", objectives: ["Analyze and explain the steps for completing the square from standard to vertex form.", "Identify the vertex when the expression is in vertex form.", "Write equivalent expressions in vertex form by completing the square."] },
+            { num: 23, title: "Maximum and Minimum from Vertex Form", objectives: ["Explain how vertex form reveals whether the vertex is a maximum or minimum.", "Rewrite in vertex form to identify the maximum or minimum value.", "Use the structure of vertex form to determine maximum/minimum."] },
+            { num: 24, title: "Putting It All Together", objectives: ["Choose and write the appropriate form for a quadratic function to solve a problem.", "Interpret features of graphs and expressions representing quadratic functions."] }
+          ]
+        }
+      ],
+      standards: [
+        { code: "A-REI.B.4a", text: "Use completing the square to transform any quadratic into (x-p)² = q; derive the quadratic formula." },
+        { code: "A-REI.B.4b", text: "Solve quadratic equations by inspection, square roots, completing the square, quadratic formula, and factoring." },
+        { code: "A-SSE.B.3a", text: "Factor a quadratic expression to reveal the zeros of the function." },
+        { code: "A-SSE.B.3b", text: "Complete the square to reveal the maximum or minimum value." },
+        { code: "N-RN.B.3", text: "Explain sums/products of rational/irrational numbers." },
+        { code: "F-IF.C.8a", text: "Use factoring and completing the square to show zeros, extreme values, and symmetry." }
+      ],
+      activities: ["Matching Game", "Tic-Tac-Toe with Solutions", "Graphic Organizer", "Binomial Product Puzzles", "Real-World Quadratic Modeling", "Visualizing Perfect Squares", "'Which Formula?' Competition", "'Real or Fake?' Solutions", "Pizza Rationals and Irrationals", "Projectile Motion", "Creating Parabolic Art"]
+    },
+    {
+      id: 5,
+      title: "Introduction to Exponential Functions",
+      days: 23,
+      description: "Students explore exponential growth and decay, compare linear, quadratic, and exponential functions, and apply exponential models to real-world contexts including finance and science.",
+      bigIdeas: [
+        "Linear and exponential relationships differ fundamentally in their growth patterns — constant difference vs. constant ratio.",
+        "Exponential growth occurs when the growth factor is greater than 1; exponential decay when between 0 and 1.",
+        "The parameters a and b in y = ab^x control the initial value and growth factor respectively.",
+        "Compound interest and percent growth/decay are real-world applications of exponential functions.",
+        "An exponential function eventually surpasses any linear or quadratic function."
+      ],
+      essentialQuestions: [
+        "How do linear and exponential relationships differ in terms of growth patterns?",
+        "How do quadratic functions grow compared to linear and exponential functions?",
+        "What distinguishes exponential growth from exponential decay?",
+        "How do changes in a and b in y = ab^x affect the graph?",
+        "How can exponential functions model real-world growth and decay scenarios?",
+        "What is the relationship between compounding and percent increase/decrease?"
+      ],
+      lessonSections: [
+        {
+          label: "A–B: Growth Patterns and Exponential Relationships",
+          lessons: [
+            { num: 1, title: "Linear vs. Exponential", objectives: ["Compare linear and exponential relationships by calculations and interpreting graphs."] },
+            { num: 2, title: "Patterns in Tables", objectives: ["Describe patterns in tables representing linear and exponential relationships.", "Create tables and write expressions for linear and exponential relationships."] },
+            { num: 3, title: "y = ab^x", objectives: ["Explain how to see a and b on the graph of y = ab^x.", "Interpret a and b in context of exponential growth.", "Write an equation y = ab^x to represent an exponentially changing quantity."] },
+            { num: 4, title: "Exponential Growth and Decay", objectives: ["Understand 'exponential growth' (factor > 1) and 'exponential decay' (factor between 0 and 1).", "Use multiplication to represent 'decreasing by some fraction of itself'.", "Write expressions or equations for exponential decay."] },
+            { num: 5, title: "Graphing Exponential Decay", objectives: ["Calculate growth factor using points on a decay graph.", "Graph equations with growth factor between 0 and 1.", "Interpret equations and graphs representing exponential decay."] },
+            { num: 6, title: "Comparing Decay Situations", objectives: ["Determine whether situations involve growth or decay from descriptions and graphs.", "Use graphs to compare and contrast exponential decay situations.", "Use graph information to write a decay equation."] },
+            { num: 7, title: "Negative Exponents", objectives: ["Interpret a negative exponent in exponential growth or decay equations.", "Write and graph exponential decay equations to solve problems."] }
+          ]
+        },
+        {
+          label: "C: Exponential Functions",
+          lessons: [
+            { num: 8, title: "Exponential Functions and Function Notation", objectives: ["Determine and explain whether relationships are functions from descriptions, tables, equations, or graphs.", "Use function notation to write equations representing exponential relationships."] },
+            { num: 9, title: "Continuous vs. Discrete Graphs", objectives: ["Determine whether a graph should be continuous or discrete.", "Interpret graphs of exponential functions and function notation to answer questions.", "Use graphing technology to graph exponential functions and analyze domains."] },
+            { num: 10, title: "Rate of Change of Exponential Functions", objectives: ["Calculate the average rate of change over a specified interval.", "Explain how well given rates of change reflect changes in an exponential function.", "Understand that an exponential function has different average rates of change for different intervals."] },
+            { num: 11, title: "Modeling with Exponential Functions", objectives: ["Choose an appropriate model for a situation given data.", "Determine graphing windows that make a graph more informative.", "Use exponential functions to model growth or decay situations."] },
+            { num: 12, title: "Effects of a and b", objectives: ["Describe the effect of changing a and b on a graph of y = ab^x.", "Use equations and graphs to compare exponential functions."] },
+            { num: 13, title: "Finding Initial Value and Growth Factor from Graphs", objectives: ["Identify the initial value and growth factor from a graph showing two points with non-consecutive inputs.", "Interpret the intersection of the graphs of two functions representing a situation."] }
+          ]
+        },
+        {
+          label: "D–F: Percent Growth, Decay, and Comparisons",
+          lessons: [
+            { num: 14, title: "Percent Increase and Decrease", objectives: ["Given a starting amount and percent change, calculate a final amount.", "Write expressions using multiplication to represent percent increase or decrease."] },
+            { num: 15, title: "Repeated Percent Increase", objectives: ["Calculate the result of applying a percent increase repeatedly.", "Use graphs to compare situations with different percent increases.", "Write an expression (1+r)^n to represent a percent increase applied n times."] },
+            { num: 16, title: "Compounding vs. Simple Percent", objectives: ["Compare the outcome of applying percent increase p n times vs. applying np.", "Justify why these are not equivalent."] },
+            { num: 17, title: "Compound Interest", objectives: ["Calculate results of repeated percent increase compounded at different intervals.", "Compare interest rates and compounding intervals to choose better investment options."] },
+            { num: 18, title: "Equivalent Expressions for Percent Change", objectives: ["Interpret and evaluate exponential expressions to solve problems.", "Write equivalent expressions to highlight different aspects of repeated percent change."] },
+            { num: 19, title: "Comparing Linear, Quadratic, and Exponential", objectives: ["Determine whether a visual pattern represents a linear, exponential, or quadratic relationship.", "Use graphs and calculations to show that exponential eventually surpasses linear.", "Compare growth rates of linear, quadratic, and exponential functions."] },
+            { num: 20, title: "Rates of Change Across Function Types", objectives: ["Calculate rates of change given graphs, equations, or tables.", "Show that an exponential function always increases/decreases by an equal factor over equal intervals.", "Show that a linear function always changes by an equal difference over equal intervals."] },
+            { num: 21, title: "Putting It All Together", objectives: ["Choose and write a linear or exponential function to model real-world data.", "Determine how well a function models given data.", "Use population data to calculate or estimate growth rates and make predictions."] }
+          ]
+        }
+      ],
+      standards: [
+        { code: "F.LE.A.1", text: "Distinguish between situations modeled with linear vs. exponential functions." },
+        { code: "F.LE.A.1.a", text: "Prove linear functions grow by equal differences and exponential by equal factors." },
+        { code: "F.LE.A.2", text: "Construct linear and exponential functions given graphs, descriptions, or input-output pairs." },
+        { code: "F.LE.A.3", text: "Observe that a quantity increasing exponentially eventually exceeds one increasing linearly or quadratically." },
+        { code: "F.LE.B.5", text: "Interpret parameters in a linear or exponential function in context." },
+        { code: "A.SSE.B.3c", text: "Use properties of exponents to transform exponential function expressions." }
+      ],
+      activities: ["Simulated Investment Growth", "Radioactive Decay Simulation", "Interactive Graphing with Desmos", "Exponential Word Problems", "Data Fitting", "Carbon Dioxide Production (Climate)", "Bacterial Growth (Biology)", "Radioactive Decay (Physics)", "Population Growth (Biology)", "Financial Growth (Business)"]
+    },
+    {
+      id: 6,
+      title: "One Variable Statistics",
+      days: 13,
+      description: "Students learn to collect, display, describe, and compare one-variable data using dot plots, histograms, box plots, measures of center, standard deviation, and outlier analysis.",
+      bigIdeas: [
+        "Questions can be answered with data (statistical) or by relying on opinion or experience (non-statistical).",
+        "Data can be classified as numerical (quantitative) or categorical (qualitative).",
+        "Different data displays reveal different aspects of distribution shape and spread.",
+        "Standard deviation is a measure of variability, interpreted in the context of the data.",
+        "Outliers can significantly affect measures of center and variability.",
+        "Measures of center and spread allow comparison across different data sets."
+      ],
+      essentialQuestions: [
+        "How can data help us answer questions objectively?",
+        "What does the type of data (numerical vs. categorical) tell us about how it can be analyzed?",
+        "How do different data displays reveal patterns and trends?",
+        "How do summary statistics provide different perspectives on the 'center' of a data set?",
+        "What does standard deviation tell us about variability?",
+        "How can outliers be identified, and how do they impact measures of center and spread?"
+      ],
+      lessonSections: [
+        {
+          label: "Getting to Know You",
+          lessons: [
+            { num: 1, title: "Statistical vs. Non-Statistical Questions", objectives: ["Describe the difference between statistical and non-statistical questions.", "Distinguish between numerical and categorical data."] },
+            { num: 2, title: "Data Displays", objectives: ["Create a dot plot, histogram, and box plot to represent numerical data.", "Identify the five-number summary describing statistical data.", "Interpret a box plot representing a data set.", "Create and critique graphical representations of student-collected data."] }
+          ]
+        },
+        {
+          label: "Distribution Shapes",
+          lessons: [
+            { num: 3, title: "Describing Distribution Shape", objectives: ["Describe shape using terms: symmetric, skewed, uniform, bimodal, bell-shaped.", "Interpret a graphical representation to suggest a possible context for the data."] },
+            { num: 4, title: "Measures of Center", objectives: ["Calculate interquartile range, mean, and median."] }
+          ]
+        },
+        {
+          label: "Manipulating Data",
+          lessons: [
+            { num: 5, title: "Using Technology for Statistics", objectives: ["Use technology tools to graphically represent data and calculate useful statistics."] },
+            { num: 6, title: "Mean, Median, and Distribution Shape", objectives: ["Recognize the relationship between mean and median based on distribution shape.", "Understand the effects of extreme values on measures of center."] },
+            { num: 7, title: "Standard Deviation", objectives: ["Comprehend standard deviation as a measure of variability.", "Use technology to compute standard deviation."] },
+            { num: 8, title: "Outliers", objectives: ["Describe how outliers impact measures of center and variability.", "Determine when values are outliers, investigate their source, and decide whether to exclude them."] },
+            { num: 9, title: "Comparing Data Sets", objectives: ["Compare and contrast situations using measures of center and measures of variability."] }
+          ]
+        },
+        {
+          label: "Analyzing Data",
+          lessons: [
+            { num: 10, title: "Collecting and Comparing Data", objectives: ["Collect and compare data sets with different conditions for an experiment.", "Use measures of center and variability to draw conclusions."] }
+          ]
+        }
+      ],
+      standards: [
+        { code: "S.ID.A.1", text: "Represent data with plots on the real number line (dot plots, histograms, and box plots)." },
+        { code: "S.ID.A.2", text: "Use statistics appropriate to the shape of the data distribution to compare center and spread of two or more data sets." },
+        { code: "S.ID.A.3", text: "Interpret differences in shape, center, and spread in context, accounting for possible effects of outliers." }
+      ],
+      activities: ["Climate Change Investigations", "Histogram of Deforestation Rates", "Hurricane Occurrence Analysis", "IQR of Precipitation Levels", "Global Temperature Outlier Analysis", "CO₂ Emissions Outliers", "DEI: Learning Styles Histogram", "SAT Score Comparison"]
+    },
+    {
+      id: 7,
+      title: "Two Variable Statistics",
+      days: 11,
+      description: "Students analyze relationships between two variables using two-way tables, scatter plots, lines of best fit, residuals, and correlation coefficients, and learn to distinguish correlation from causation.",
+      bigIdeas: [
+        "Two-way tables organize categorical data and allow calculation of totals and relative frequencies.",
+        "Scatter plots and lines of best fit reveal relationships between two quantitative variables.",
+        "Residuals and the correlation coefficient measure the quality of a linear fit.",
+        "Correlation between two variables does not imply that one causes the other."
+      ],
+      essentialQuestions: [
+        "How can two-way tables be used to calculate totals and relative frequencies?",
+        "What methods can identify and interpret patterns in data from two-way tables?",
+        "How do you fit a linear model to data and assess its fit?",
+        "What insights can correlation coefficients provide?",
+        "What strategies can investigate and interpret causal relationships in data?"
+      ],
+      lessonSections: [
+        {
+          label: "A: Two-Way Tables",
+          lessons: [
+            { num: 1, title: "Creating and Interpreting Two-Way Tables", objectives: ["Calculate the total number of individuals given a two-way table.", "Create two-way tables based on everyday language.", "Interpret values in two-way tables."] },
+            { num: 2, title: "Relative Frequency Tables", objectives: ["Calculate values in relative frequency tables by row, column, or total.", "Create relative frequency tables from two-way tables or everyday language.", "Interpret values in relative frequency tables."] },
+            { num: 3, title: "Patterns and Associations", objectives: ["Inspect patterns in relative frequency tables and two-way tables to identify possible associations between variables."] }
+          ]
+        },
+        {
+          label: "B: Scatter Plots",
+          lessons: [
+            { num: 4, title: "Linear Models and Scatter Plots", objectives: ["Fit a linear model to a scatter plot and informally judge goodness of fit.", "Interpret the rate of change and vertical intercept for a linear model.", "Predict and estimate values using the linear model equation."] },
+            { num: 5, title: "Best Fit and Technology", objectives: ["Determine which linear model is a better fit for a given data set.", "Use technology to generate the line of best fit.", "Use the equation to predict and estimate values."] },
+            { num: 6, title: "Residuals", objectives: ["Calculate and plot residuals for a given data set.", "Comprehend the connection between residuals, variability, and appropriateness of a linear model."] }
+          ]
+        },
+        {
+          label: "C–D: Correlation and Causal Relationships",
+          lessons: [
+            { num: 7, title: "Correlation Coefficients — Matching", objectives: ["Match the correlation coefficient to its appropriate scatter plot and linear model.", "Use the correlation coefficient to determine goodness of fit."] },
+            { num: 8, title: "Strength and Sign of Correlation", objectives: ["Describe the strength and sign of a relationship based on the correlation coefficient.", "Use technology to calculate the correlation coefficient."] },
+            { num: 9, title: "Correlation vs. Causation", objectives: ["Describe the strength and sign of the relationship between two variables.", "Investigate whether a relationship between variables is causal."] },
+            { num: 10, title: "Putting It All Together", objectives: ["Collect data to create a linear model to predict information and draw conclusions.", "Interpret bivariate data using scatter plots, lines of best fit, residuals, and correlation coefficients."] }
+          ]
+        }
+      ],
+      standards: [
+        { code: "S.ID.B.5", text: "Summarize categorical data in two-way frequency tables; interpret relative frequencies; recognize associations." },
+        { code: "S.ID.B.6", text: "Represent data on two quantitative variables on a scatter plot and describe how variables are related." },
+        { code: "S.ID.B.6.a", text: "Fit a function to data; use functions fitted to data to solve problems." },
+        { code: "S.ID.B.6.b", text: "Informally assess the fit of a function by plotting and analyzing residuals." },
+        { code: "S.ID.C.7", text: "Interpret the slope and intercept of a linear model in context." },
+        { code: "S.ID.C.8", text: "Compute and interpret the correlation coefficient of a linear fit." },
+        { code: "S.ID.C.9", text: "Distinguish between correlation and causation." }
+      ],
+      activities: ["Creating and Analyzing Two-Way Tables", "Correlation Coefficient Matching", "Student-Driven Data Analysis Project", "Investigating Causal Relationships", "Predicting with Linear Models", "Income Inequality Analysis (DEI)", "Diversity in STEM Analysis (DEI)", "Pollution and Health Study (Climate)", "Weather Pattern Analysis (Climate)", "Athletic Performance Study"]
+    }
+  ]
+};
+
+let currentUnit = 0;
+let openLesson = null;
+
+function init() {
+  const nav = document.getElementById('unitNav');
+  data.units.forEach((unit, i) => {
+    const tab = document.createElement('div');
+    tab.className = 'unit-tab' + (i === 0 ? ' active' : '');
+    tab.textContent = `Unit ${unit.id}`;
+    tab.title = unit.title;
+    tab.addEventListener('click', () => switchUnit(i));
+    nav.appendChild(tab);
+  });
+  renderUnit(0);
+}
+
+function switchUnit(idx) {
+  currentUnit = idx;
+  openLesson = null;
+  document.querySelectorAll('.unit-tab').forEach((t, i) => {
+    t.classList.toggle('active', i === idx);
+  });
+  renderUnit(idx);
+}
+
+function renderUnit(idx) {
+  const unit = data.units[idx];
+  const main = document.getElementById('main');
+
+  main.innerHTML = `
+    <div class="overview-bar">
+      <div class="unit-number">${unit.id}</div>
+      <div class="overview-content">
+        <div class="time-badge">⏱ ~${unit.days} days</div>
+        <h2>${unit.title}</h2>
+        <p>${unit.description}</p>
+      </div>
+    </div>
+
+    <div class="section-grid">
+      ${makeCollapsiblePanel('bigideas', '📌', 'Big Ideas', 'Enduring Understandings', renderBigIdeas(unit.bigIdeas))}
+      ${makeCollapsiblePanel('questions', '❓', 'Essential Questions', 'Guiding Questions', renderBigIdeas(unit.essentialQuestions))}
+    </div>
+
+    <div class="lessons-full">
+      <div class="lessons-header" onclick="toggleLessons(this)">
+        <div>
+          <div class="panel-label">Lessons</div>
+          <div class="panel-title"><span class="panel-icon">📚</span> Skill & Performance Expectations</div>
+        </div>
+        <span class="panel-chevron">▼</span>
+      </div>
+      <div class="lessons-body">
+        ${renderLessons(unit.lessonSections)}
+      </div>
+    </div>
+
+    <div class="lesson-detail" id="lessonDetail">
+      <div class="select-prompt"><span>📖</span>Click a lesson above to view its objectives.</div>
+    </div>
+
+    <div class="section-grid">
+      ${makeCollapsiblePanel('standards', '📋', 'NJSLS Standards', 'Aligned Standards', renderStandards(unit.standards))}
+      ${makeCollapsiblePanel('activities', '🎯', 'Suggested Activities', 'Classroom Activities', renderActivities(unit.activities))}
+    </div>
+
+    ${makeAssessmentPanel()}
+  `;
+}
+
+function makeCollapsiblePanel(id, icon, label, title, content) {
+  return `
+    <div class="panel">
+      <div class="panel-header" onclick="togglePanel(this)">
+        <div>
+          <div class="panel-label">${label}</div>
+          <div class="panel-title"><span class="panel-icon">${icon}</span> ${title}</div>
+        </div>
+        <span class="panel-chevron">▼</span>
+      </div>
+      <div class="panel-body">
+        ${content}
+      </div>
+    </div>`;
+}
+
+function renderBigIdeas(items) {
+  return '<ul class="idea-list">' + items.map((item, i) =>
+    `<li class="idea-item"><div class="idea-num">${i+1}</div><span>${item}</span></li>`
+  ).join('') + '</ul>';
+}
+
+function renderStandards(standards) {
+  return '<ul class="standards-list">' + standards.map(s =>
+    `<li class="standard-item"><span class="std-code">${s.code}</span><span>${s.text}</span></li>`
+  ).join('') + '</ul>';
+}
+
+function renderActivities(activities) {
+  return '<div class="activities-wrap">' + activities.map(a =>
+    `<span class="activity-chip">● ${a}</span>`
+  ).join('') + '</div>';
+}
+
+function renderLessons(sections) {
+  return sections.map(section => `
+    <div class="lesson-section-title">${section.label}</div>
+    ${section.lessons.map(lesson => `
+      <div class="lesson-item" onclick="showLesson(this, ${JSON.stringify(lesson).replace(/"/g, '&quot;')})">
+        <div class="lesson-num">Lesson ${lesson.num}</div>
+        <div class="lesson-title-text">${lesson.title}</div>
+      </div>
+    `).join('')}
+  `).join('');
+}
+
+function makeAssessmentPanel() {
+  return `
+    <div class="panel" style="margin-top:1rem;animation:fadeUp 0.55s ease 0.15s both;">
+      <div class="panel-header" onclick="togglePanel(this)">
+        <div>
+          <div class="panel-label">Assessment</div>
+          <div class="panel-title"><span class="panel-icon">✅</span> Assessment Suggestions</div>
+        </div>
+        <span class="panel-chevron">▼</span>
+      </div>
+      <div class="panel-body">
+        <div class="assess-col">
+          <h4>Summative</h4>
+          ${['Illustrative Math Assessments','Teacher Created Assessments','Projects','Portfolio Assignments','Choice Boards'].map(a => `<span class="assess-tag">${a}</span>`).join('')}
+        </div>
+        <div class="assess-col">
+          <h4>Formative</h4>
+          ${['Open Notes Assignments','Exit Tickets','Collaborative Assignments','Checks for Understanding (Digital & Paper)'].map(a => `<span class="assess-tag formative">${a}</span>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+function togglePanel(header) {
+  const body = header.nextElementSibling;
+  const isOpen = body.classList.toggle('open');
+  header.classList.toggle('open', isOpen);
+}
+
+function toggleLessons(header) {
+  const body = header.nextElementSibling;
+  const isOpen = body.classList.toggle('open');
+  header.classList.toggle('open', isOpen);
+}
+
+function showLesson(el, lesson) {
+  document.querySelectorAll('.lesson-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+
+  const detail = document.getElementById('lessonDetail');
+  detail.classList.add('visible');
+  detail.innerHTML = `
+    <div class="lesson-detail-header">
+      <div class="lesson-num">Lesson ${lesson.num}</div>
+      <h3>${lesson.title}</h3>
+    </div>
+    <ul class="objectives-list">
+      ${lesson.objectives.map(obj => `<li><div class="obj-dot"></div><span>${obj}</span></li>`).join('')}
+    </ul>
+  `;
+
+  detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+init();
+</script>
+</body>
+</html>
